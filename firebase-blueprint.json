@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "A customer order containing various printing services.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "orderDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "delivered", "cancelled"] },
+        "totalAmount": { "type": "number" },
+        "discount": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["customerId", "orderDate", "status", "totalAmount", "netAmount"]
+    },
+    "OrderItem": {
+      "title": "Order Item",
+      "description": "A specific service line item within an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "type": { "type": "string" },
+        "details": { "type": "object" },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["orderId", "type", "unitPrice", "quantity", "subtotal"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Trophy": {
+      "title": "Trophy Inventory",
+      "description": "A record of a trophy in the warehouse.",
+      "type": "object",
+      "properties": {
+        "serialNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["ready_made", "custom_acrylic"] },
+        "stock": { "type": "number" },
+        "cost": { "type": "number" },
+        "price": { "type": "number" }
+      },
+      "required": ["serialNumber", "name", "type"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "position": { "type": "string" },
+        "baseSalary": { "type": "number" }
+      },
+      "required": ["name", "baseSalary"]
+    },
+    "EmployeeLedger": {
+      "title": "Employee Ledger",
+      "description": "Records of salaries, deductions, bonuses, and advances.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["salary_payment", "deduction", "advance", "bonus"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["employeeId", "date", "amount", "type"]
+    }
+  },
+  "firestore": {
+    "orders": {
+      "schema": "Order",
+      "description": "Collection of all customer orders."
+    },
+    "order_items": {
+      "schema": "OrderItem",
+      "description": "Line items for orders."
+    },
+    "customers": {
+      "schema": "Customer",
+      "description": "Collection of customers."
+    },
+    "inventory": {
+      "schema": "Trophy",
+      "description": "Trophy inventory."
+    },
+    "employees": {
+      "schema": "Employee",
+      "description": "Employee directory."
+    },
+    "ledger": {
+      "schema": "EmployeeLedger",
+      "description": "Financial records for employees."
+    }
+  }
+}
